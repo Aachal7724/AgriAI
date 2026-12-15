@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroAI Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#eef7ea;
+overflow:hidden;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:url("https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+filter:brightness(.55);
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#2e7d32aa,#1b5e20aa);
+z-index:-1;
+}
+
+.container{
+display:flex;
+width:950px;
+height:580px;
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.left{
+width:45%;
+background:linear-gradient(160deg,#2e7d32,#66bb6a);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+}
+
+.left h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.left p{
+font-size:18px;
+line-height:1.8;
+}
+
+.right{
+width:55%;
+padding:40px;
+position:relative;
+}
+
+.language{
+position:absolute;
+top:20px;
+right:25px;
+}
+
+.language select{
+padding:8px 12px;
+border-radius:8px;
+border:1px solid #ccc;
+cursor:pointer;
+}
+
+.right h2{
+margin-top:35px;
+margin-bottom:25px;
+color:#2e7d32;
+font-size:30px;
+}
+
+.input-box{
+margin-bottom:18px;
+position:relative;
+}
+
+.input-box input{
+width:100%;
+padding:14px;
+padding-right:50px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:15px;
+outline:none;
+}
+
+.eye{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+font-size:18px;
+}
+
+.forgot{
+text-align:right;
+margin-bottom:20px;
+}
+
+.forgot a{
+text-decoration:none;
+color:#2e7d32;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#2e7d32;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+.bottom{
+margin-top:20px;
+text-align:center;
+}
+
+.bottom a{
+color:#2e7d32;
+font-weight:bold;
+text-decoration:none;
+}
+
+@media(max-width:900px){
+
+.container{
+flex-direction:column;
+width:95%;
+height:auto;
+}
+
+.left,.right{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1>🌾 AgroAI</h1>
+
+<p id="welcome">
+</p>
+
+</div>
+
+<div class="right">
+
+<div class="language">
+<select id="lang" onchange="changeLanguage()">
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+</select>
+</div>
+
+<h2 id="loginTitle">Login</h2>
+
+<div class="input-box">
+<input type="email" id="email" placeholder="Email Address">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+<span class="eye" onclick="togglePassword()">👁️</span>
+</div>
+
+<div class="forgot">
+<a href="#" id="forgot">Forgot Password?</a>
+</div>
+
+<button id="loginBtn">Login</button>
+
+<div class="bottom">
+<span id="newUser">Don't have an account?</span>
+<a href="register.html" id="registerLink"> Register</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+const pass=document.getElementById("password");
+
+if(pass.type==="password"){
+pass.type="text";
+}else{
+pass.type="password";
+}
+}
+
+function changeLanguage(){
+
+let lang=document.getElementById("lang").value;
+
+if(lang==="hi"){
+
+document.getElementById("loginTitle").innerHTML="लॉगिन करें";
+document.getElementById("loginBtn").innerHTML="लॉगिन";
+document.getElementById("forgot").innerHTML="पासवर्ड भूल गए?";
+document.getElementById("newUser").innerHTML="क्या आपका खाता नहीं है?";
+document.getElementById("registerLink").innerHTML=" पंजीकरण करें";
+
+document.getElementById("email").placeholder="ईमेल पता";
+document.getElementById("password").placeholder="पासवर्ड";
+
+}else{
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

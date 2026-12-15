@@ -1,0 +1,280 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f8f2;
+    color:#333;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:75px;
+    background:#2E7D32;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.menu i{
+    font-size:25px;
+    cursor:pointer;
+}
+
+.search{
+    width:40%;
+}
+
+.search input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    font-size:16px;
+}
+
+.nav-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-icons i{
+    font-size:22px;
+    cursor:pointer;
+}
+
+.nav-icons select{
+    padding:8px;
+    border:none;
+    border-radius:10px;
+}
+
+/* ================= HERO ================= */
+
+/* HERO */
+
+.hero{
+    padding:50px;
+}
+
+.hero-box{
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:40px 50px;
+}
+
+.welcome{
+    width:45%;
+}
+
+.welcome h1{
+    font-size:48px;
+    color:#2E7D32;
+    margin-bottom:15px;
+}
+
+.welcome p{
+    font-size:22px;
+    margin-bottom:25px;
+    color:#555;
+}
+
+.government{
+    width:45%;
+    border-left:2px solid #e6e6e6;
+    padding-left:40px;
+}
+
+.government h3{
+    font-size:30px;
+    color:#2E7D32;
+    margin-bottom:15px;
+}
+
+.government p{
+    font-size:18px;
+    color:#555;
+    margin-bottom:20px;
+}
+
+.btn{
+    background:#2E7D32;
+    color:white;
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#1b5e20;
+}
+
+/* ================= WEATHER ================= */
+
+.weather{
+    margin:40px;
+}
+
+.weather h2{
+    margin-bottom:20px;
+}
+
+.weather-box{
+    background:white;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.weather-box div{
+    text-align:center;
+}
+
+.weather-box h3{
+    color:#2E7D32;
+    font-size:28px;
+}
+
+.weather-box button{
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:#2E7D32;
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= SERVICES ================= */
+
+.services{
+    padding:40px;
+}
+
+.services h2{
+    margin-bottom:20px;
+}
+
+.cards{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    width:210px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 12px rgba(0,0,0,.12);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:45px;
+    color:#2E7D32;
+    margin-bottom:15px;
+}
+
+.card h3{
+    font-size:18px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    padding:40px;
+}
+
+.dashboard div{
+    background:white;
+    border-radius:15px;
+    min-height:220px;
+    padding:25px;
+    box-shadow:0 5px 12px rgba(0,0,0,.12);
+}
+
+.dashboard h2{
+    color:#2E7D32;
+    margin-bottom:15px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:40px;
+    background:#2E7D32;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+}
+
+.search{
+    display:none;
+}
+
+.weather-box{
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.cards{
+    justify-content:center;
+}
+
+.dashboard{
+    grid-template-columns:1fr;
+}
+
+.navbar{
+    padding:20px;
+}
+
+}

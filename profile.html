@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriAI Profile</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="profile.css">
+
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <h2>👤 My Profile</h2>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-image">
+
+            <img src="https://i.pravatar.cc/200" alt="Profile">
+
+            <button>Edit Photo</button>
+
+        </div>
+
+        <div class="profile-info">
+
+            <div class="row">
+                <label>Name</label>
+                <span data-profile="Name">X MAN</span>
+            </div>
+
+            <div class="row">
+                <label>Farmer ID</label>
+                <span data-profile="Farmer ID">AGRI12345</span>
+            </div>
+
+            <div class="row">
+                <label>Email</label>
+                <span data-profile="Email">xman@gmail.com</span>
+            </div>
+
+            <div class="row">
+                <label>Phone</label>
+                <span data-profile="Phone">0000000000</span>
+            </div>
+
+            <div class="row">
+                <label>State</label>
+                <span data-profile="State">Maharashtra</span>
+            </div>
+
+            <div class="row">
+                <label>District</label>
+                <span data-profile="District">Nashik</span>
+            </div>
+
+            <div class="row">
+                <label>Village</label>
+                <span data-profile="Village">Pimpalgaon</span>
+            </div>
+
+            <div class="row">
+                <label>Farm Size</label>
+                <span data-profile="Farm Size">5 Acres</span>
+            </div>
+
+            <div class="row">
+                <label>Main Crop</label>
+                <span data-profile="Main Crop">Onion</span>
+            </div>
+
+            <div class="row">
+                <label>Language</label>
+                <span data-profile="Language">English</span>
+            </div>
+
+            <button class="edit-btn">
+                <i class="fa-solid fa-pen"></i>
+                Edit Profile
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="activity">
+
+        <h3>Recent Activity</h3>
+
+
+        <div class="activity-box">
+            <i class="fa-solid fa-leaf"></i>
+            Disease Detection : 3 Reports
+        </div>
+
+        <div class="activity-box">
+            <i class="fa-solid fa-wallet"></i>
+            Expense Tracker : ₹12,500
+        </div>
+
+        <div class="activity-box">
+            <i class="fa-solid fa-landmark"></i>
+            Government Schemes : 5 Eligible
+        </div>
+
+        <div class="activity-box">
+            <i class="fa-solid fa-seedling"></i>
+            Recommended Crop : Onion
+        </div>
+
+        <div class="activity-box">
+            <i class = "fa-solid fa-gear"></i>
+            Settings 
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const profileFields=['Name','Phone','State','District','Village','Farm Size','Main Crop','Language'];
+const saved=JSON.parse(localStorage.getItem('agriProfile')||'{}');
+Object.entries(saved).forEach(([k,v])=>{const el=document.querySelector('[data-profile="'+k+'"]');if(el)el.textContent=v;});
+document.querySelector('.edit-btn').addEventListener('click',()=>{const data={...saved};profileFields.forEach(k=>{const el=document.querySelector('[data-profile="'+k+'"]');const val=prompt('Enter '+k,el.textContent);if(val!==null&&val.trim()) {el.textContent=val.trim();data[k]=val.trim();}});localStorage.setItem('agriProfile',JSON.stringify(data));alert('Profile saved in this browser.');});
+</script>
+</body>
+</html>

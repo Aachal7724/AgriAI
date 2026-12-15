@@ -1,0 +1,166 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#14532d,#2e7d32,#81c784);
+min-height:100vh;
+padding:40px;
+}
+
+.container{
+max-width:1300px;
+margin:auto;
+}
+
+header{
+text-align:center;
+color:white;
+margin-bottom:35px;
+}
+
+header h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:18px;
+opacity:.9;
+}
+
+.filters{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-bottom:40px;
+flex-wrap:wrap;
+}
+
+.filter-box{
+background:white;
+padding:20px;
+border-radius:15px;
+width:320px;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.filter-box label{
+font-weight:bold;
+display:block;
+margin-bottom:10px;
+color:#2e7d32;
+}
+
+.filter-box select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+.title{
+color:white;
+margin-bottom:25px;
+font-size:32px;
+text-align:center;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:25px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card i{
+font-size:55px;
+color:#2e7d32;
+margin-bottom:20px;
+}
+
+.card h3{
+margin-bottom:15px;
+color:#1b5e20;
+}
+
+.priority{
+display:inline-block;
+padding:8px 14px;
+border-radius:20px;
+margin-bottom:18px;
+font-size:14px;
+font-weight:bold;
+color:white;
+}
+
+.high{
+background:#2e7d32;
+}
+
+.medium{
+background:#ff9800;
+}
+
+.low{
+background:#607d8b;
+}
+
+.card p{
+margin:8px 0;
+color:#555;
+}
+
+.card button{
+margin-top:18px;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#2e7d32;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.card button:hover{
+background:#1b5e20;
+}
+
+@media(max-width:768px){
+
+.filters{
+flex-direction:column;
+align-items:center;
+}
+
+.filter-box{
+width:100%;
+max-width:350px;
+}
+
+header h1{
+font-size:32px;
+}
+
+.title{
+font-size:26px;
+}
+
+}

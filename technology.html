@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Farming Technologies</title>
+
+<link rel="stylesheet" href="technology.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>🌱 Smart Farming Technologies</h1>
+
+<p>Select your farming type and area to discover the most suitable technologies.</p>
+
+</header>
+
+<div class="filters">
+
+<div class="filter-box">
+
+<label>🚜 Farming Type</label>
+
+<select id="farmType">
+
+<option value="">Select Farming Type</option>
+
+<option>Crop Farming</option>
+
+<option>Horticulture</option>
+
+<option>Dairy Farming</option>
+
+<option>Poultry Farming</option>
+
+<option>Organic Farming</option>
+
+<option>Fish Farming</option>
+
+</select>
+
+</div>
+
+<div class="filter-box">
+
+<label>📍 Area</label>
+
+<select id="farmArea">
+
+<option value="">Select Area</option>
+
+<option>Dry Area</option>
+
+<option>High Rainfall</option>
+
+<option>Hilly Region</option>
+
+<option>Plain Area</option>
+
+<option>Coastal Area</option>
+
+</select>
+
+</div>
+
+</div>
+
+<h2 class="title">Recommended Technologies</h2>
+
+<div class="card-container">
+
+<div class="card">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h3>Smart Drip Irrigation</h3>
+
+<span class="priority high">★★★★★ Essential</span>
+
+<p><b>Suitable:</b> Dry Area, Crop Farming</p>
+
+<p><b>Water Saving:</b> 50%</p>
+
+<p><b>Cost:</b> Medium</p>
+
+<p><b>Difficulty:</b> Easy</p>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-seedling"></i>
+
+<h3>AI Crop Recommendation</h3>
+
+<span class="priority high">★★★★★ Essential</span>
+
+<p><b>Suitable:</b> All Farmers</p>
+
+<p><b>Accuracy:</b> 95%</p>
+
+<p><b>Cost:</b> Low</p>
+
+<p><b>Difficulty:</b> Easy</p>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-cloud-sun-rain"></i>
+
+<h3>Weather Forecast</h3>
+
+<span class="priority medium">★★★★ Recommended</span>
+
+<p><b>Suitable:</b> All Areas</p>
+
+<p><b>Benefit:</b> Smart Planning</p>
+
+<p><b>Cost:</b> Free</p>
+
+<p><b>Difficulty:</b> Easy</p>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-camera"></i>
+
+<h3>AI Disease Detection</h3>
+
+<span class="priority medium">★★★★ Recommended</span>
+
+<p><b>Suitable:</b> Crop Farming</p>
+
+<p><b>Accuracy:</b> 96%</p>
+
+<p><b>Cost:</b> Low</p>
+
+<p><b>Difficulty:</b> Easy</p>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-helicopter"></i>
+
+<h3>Drone Monitoring</h3>
+
+<span class="priority low">★★★ Advanced</span>
+
+<p><b>Suitable:</b> Large Farms</p>
+
+<p><b>Benefit:</b> Crop Monitoring</p>
+
+<p><b>Cost:</b> High</p>
+
+<p><b>Difficulty:</b> Medium</p>
+
+<button>View Details</button>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-microchip"></i>
+
+<h3>Soil Moisture Sensor</h3>
+
+<span class="priority high">★★★★★ Essential</span>
+
+<p><b>Suitable:</b> Dry & Plain Areas</p>
+
+<p><b>Benefit:</b> Saves Water</p>
+
+<p><b>Cost:</b> Medium</p>
+
+<p><b>Difficulty:</b> Easy</p>
+
+<button>View Details</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+const techSelects=[document.getElementById('farmType'),document.getElementById('farmArea')];
+function filterTech(){const type=techSelects[0].value, area=techSelects[1].value; document.querySelectorAll('.card-container .card').forEach(card=>{const t=card.innerText.toLowerCase(); let ok=true; if(type==='Dairy Farming'||type==='Poultry Farming'||type==='Fish Farming') ok=false; if(area==='Dry Area' && card.innerText.includes('Water Saving')) ok=true; card.style.display=ok?'':'none';});}
+techSelects.forEach(x=>x.addEventListener('change',filterTech));
+document.querySelectorAll('.card button').forEach(b=>b.addEventListener('click',()=>alert(b.parentElement.querySelector('h3').innerText+'\n'+b.parentElement.innerText)));
+</script>
+</body>
+</html>

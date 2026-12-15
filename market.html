@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriAI | Live Market Dashboard</title>
+
+<link rel="stylesheet" href="market.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+<div class="logo">
+
+<i class="fa-solid fa-leaf"></i>
+
+<span>AgriAI Market Dashboard</span>
+
+</div>
+
+<div class="time">
+
+<i class="fa-solid fa-clock"></i>
+
+<span id="date">03 Aug 2026</span>
+
+</div>
+
+</header>
+
+<!-- ================= SEARCH SECTION ================= -->
+
+<section class="search-section">
+
+<h1>📈 Live Market Intelligence</h1>
+
+<p>
+Track crop prices, compare nearby markets, and get AI-powered selling recommendations.
+</p>
+
+<div class="filters">
+
+<div class="input-box">
+
+<label>State</label>
+
+<select>
+
+<option>Maharashtra</option>
+<option>Gujarat</option>
+<option>Karnataka</option>
+<option>Madhya Pradesh</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>District</label>
+
+<select>
+
+<option>Nashik</option>
+<option>Pune</option>
+<option>Ahmednagar</option>
+<option>Jalgaon</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>APMC Market</label>
+
+<select>
+
+<option>Lasalgaon</option>
+<option>Pimpalgaon</option>
+<option>Manmad</option>
+<option>Nashik APMC</option>
+
+</select>
+
+</div>
+
+<div class="input-box">
+
+<label>Crop</label>
+
+<select>
+
+<option>Onion</option>
+<option>Tomato</option>
+<option>Wheat</option>
+<option>Rice</option>
+<option>Soybean</option>
+
+</select>
+
+</div>
+
+<button class="search-btn" id="marketSearch" type="button">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= MARKET SUMMARY ================= -->
+
+<section class="summary">
+
+<div class="summary-card">
+
+<h3>Today's Price</h3>
+
+<h2>₹2,850</h2>
+
+<span class="up">▲ +4.6%</span>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Highest Price</h3>
+
+<h2>₹3,020</h2>
+
+<span>Today</span>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Lowest Price</h3>
+
+<h2>₹2,640</h2>
+
+<span>Today</span>
+
+</div>
+
+<div class="summary-card">
+
+<h3>Average Price</h3>
+
+<h2>₹2,810</h2>
+
+<span>All Markets</span>
+
+</div>
+
+</section>
+
+<!-- ================= AI PREDICTION ================= -->
+
+<section class="prediction">
+
+<div class="prediction-left">
+
+<h2>🤖 AI Price Prediction</h2>
+
+<table>
+
+<tr>
+
+<th>Period</th>
+
+<th>Predicted Price</th>
+
+<th>Trend</th>
+
+</tr>
+
+<tr>
+
+<td>7 Days</td>
+
+<td>₹2,930</td>
+
+<td class="up">▲</td>
+
+</tr>
+
+<tr>
+
+<td>15 Days</td>
+
+<td>₹3,040</td>
+
+<td class="up">▲</td>
+
+</tr>
+
+<tr>
+
+<td>30 Days</td>
+
+<td>₹3,180</td>
+
+<td class="up">▲</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ================= PRICE TREND ================= -->
+
+<section class="market-grid">
+
+    <!-- Price Chart -->
+
+    <div class="chart-card">
+
+        <h2>📈 30 Days Price Trend</h2>
+
+        <canvas id="priceChart"></canvas>
+
+    </div>
+
+    <!-- Demand Meter -->
+
+    <div class="demand-card">
+
+        <h2>🔥 Market Demand</h2>
+
+        <div class="meter">
+
+            <p>Demand</p>
+
+            <div class="progress">
+                <div class="progress-fill demand"></div>
+            </div>
+
+            <span>High (90%)</span>
+
+        </div>
+
+        <div class="meter">
+
+            <p>Supply</p>
+
+            <div class="progress">
+                <div class="progress-fill supply"></div>
+            </div>
+
+            <span>Medium (60%)</span>
+
+        </div>
+
+        <div class="meter">
+
+            <p>Export Demand</p>
+
+            <div class="progress">
+                <div class="progress-fill export"></div>
+            </div>
+
+            <span>Increasing</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= NEARBY MARKETS ================= -->
+
+<section class="table-section">
+
+<h2>📍 Nearby APMC Market Comparison</h2>
+
+<table>
+
+<tr>
+
+<th>Market</th>
+
+<th>Distance</th>
+
+<th>Current Price</th>
+
+<th>Predicted Price</th>
+
+<th>Status</th>
+
+</tr>
+
+<tr>
+
+<td>Lasalgaon</td>
+
+<td>12 km</td>
+
+<td>₹2850</td>
+
+<td>₹3180</td>
+
+<td><span class="badge green">Best</span></td>
+
+</tr>
+
+<tr>
+
+<td>Pimpalgaon</td>
+
+<td>18 km</td>
+
+<td>₹2810</td>
+
+<td>₹3090</td>
+
+<td><span class="badge orange">Good</span></td>
+
+</tr>
+
+<tr>
+
+<td>Manmad</td>
+
+<td>30 km</td>
+
+<td>₹2790</td>
+
+<td>₹3025</td>
+
+<td><span class="badge blue">Average</span></td>
+
+</tr>
+
+<tr>
+
+<td>Nashik APMC</td>
+
+<td>25 km</td>
+
+<td>₹2820</td>
+
+<td>₹3110</td>
+
+<td><span class="badge green">Best</span></td>
+
+</tr>
+
+</table>
+
+</section>
+
+<!-- ================= AI INSIGHTS ================= -->
+
+<section class="insights">
+
+<div class="insight-card">
+
+<h2>🤖 AI Recommendation</h2>
+
+<h3>Hold Your Crop</h3>
+
+<p>
+
+Expected increase within 30 days:
+
+<strong>+11%</strong>
+
+</p>
+
+<p>
+
+Best selling market:
+
+<strong>Lasalgaon APMC</strong>
+
+</p>
+
+<p>
+
+Confidence:
+
+<strong>94%</strong>
+
+</p>
+
+</div>
+
+<div class="insight-card">
+
+<h2>📰 Market News</h2>
+
+<ul>
+
+<li>Export demand for onions is increasing.</li>
+
+<li>Heavy rainfall may reduce supply next week.</li>
+
+<li>Government procurement starts soon.</li>
+
+<li>Tomato prices expected to rise by 8%.</li>
+
+</ul>
+
+</div>
+
+<div class="insight-card">
+
+<h2>💰 Profit Estimator</h2>
+
+<label>Quantity (Quintals)</label>
+
+<input type="number" placeholder="100">
+
+<button>
+
+Calculate Profit
+
+</button>
+
+<h3>Estimated Profit</h3>
+
+<h1>₹3,18,000</h1>
+
+</div>
+
+</section>
+
+<div class="prediction-right">
+
+<h2>AI Recommendation</h2>
+
+<div class="recommendation">
+
+<h1>HOLD</h1>
+
+<p>
+
+Expected Growth
+
+<strong>+11%</strong>
+
+</p>
+
+<p>
+
+Confidence
+
+<strong>94%</strong>
+
+</p>
+
+<p>
+
+Best Selling Time
+
+<strong>After 25 Days</strong>
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 2 will continue below -->
+
+<script src="market.js"></script>
+
+<!-- =================== TOP SECTION =================== -->
+
+<section class="bottom-grid">
+
+    <!-- Best Market -->
+
+    <div class="best-market">
+
+        <h2>🏆 Best Market to Sell Today</h2>
+
+        <div class="market-box">
+
+            <h1>Lasalgaon APMC</h1>
+
+            <p>Current Price</p>
+
+            <h2>₹2850 / Quintal</h2>
+
+            <p>AI Prediction (30 Days)</p>
+
+            <h2>₹3180 / Quintal</h2>
+
+            <div class="success">
+
+                Profit Increase +11%
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Weather -->
+
+    <div class="weather-card">
+
+        <h2>🌦 Weather Impact</h2>
+
+        <div class="weather-item">
+
+            <h3>Rainfall</h3>
+
+            <p>Moderate</p>
+
+        </div>
+
+        <div class="weather-item">
+
+            <h3>Temperature</h3>
+
+            <p>28°C</p>
+
+        </div>
+
+        <div class="weather-item">
+
+            <h3>Market Impact</h3>
+
+            <p>Price likely to increase</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =================== TOP CROPS =================== -->
+
+<section class="leaderboard">
+
+<h2>🥇 Top Performing Crops</h2>
+
+<div class="crop-grid">
+
+<div class="crop-card">
+
+<h3>🧅 Onion</h3>
+
+<p>Current Price</p>
+
+<h2>₹2850</h2>
+
+<span>+11%</span>
+
+</div>
+
+<div class="crop-card">
+
+<h3>🍅 Tomato</h3>
+
+<p>Current Price</p>
+
+<h2>₹2600</h2>
+
+<span>+8%</span>
+
+</div>
+
+<div class="crop-card">
+
+<h3>🌾 Wheat</h3>
+
+<p>Current Price</p>
+
+<h2>₹2450</h2>
+
+<span>+5%</span>
+
+</div>
+
+<div class="crop-card">
+
+<h3>🌽 Maize</h3>
+
+<p>Current Price</p>
+
+<h2>₹2100</h2>
+
+<span>+4%</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =================== PRICE ALERT =================== -->
+
+<section class="alert-card">
+
+<h2>🔔 Price Alert</h2>
+
+<p>
+
+Receive alerts when crop prices reach your target.
+
+</p>
+
+<div class="alert-box">
+
+<input type="text" placeholder="Crop Name">
+
+<input type="number" placeholder="Target Price">
+
+<button>Set Alert</button>
+
+</div>
+
+</section>
+
+<!-- =================== CHART.JS =================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('priceChart');
+
+new Chart(ctx, {
+
+type:'line',
+
+data:{
+
+labels:[
+'Week 1',
+'Week 2',
+'Week 3',
+'Week 4'
+],
+
+datasets:[{
+
+label:'Price Prediction',
+
+data:[2850,2940,3040,3180],
+
+borderWidth:4,
+
+fill:false,
+
+tension:.4,
+
+borderColor:'#2e7d32'
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+display:true
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+<script>
+document.getElementById('date').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+document.getElementById('marketSearch').addEventListener('click',()=>{const selects=document.querySelectorAll('.filters select');const crop=selects[3]?.value||'selected crop';alert('Showing the sample market dashboard for '+crop+'. These displayed prices are demo values, not live market data.');});
+</script>
+</body>
+</html>

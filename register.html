@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroAI Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#eef7ea;
+overflow:hidden;
+}
+
+/* Background */
+
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+filter:brightness(.55);
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#2e7d32aa,#1b5e20aa);
+z-index:-1;
+}
+
+.container{
+display:flex;
+width:950px;
+height:600px;
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+/* Left */
+
+.left{
+width:45%;
+background:linear-gradient(160deg,#2e7d32,#66bb6a);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+text-align:center;
+}
+
+.left h1{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.left p{
+font-size:18px;
+line-height:1.8;
+}
+
+/* Right */
+
+.right{
+width:55%;
+padding:40px;
+position:relative;
+}
+
+.language{
+position:absolute;
+top:20px;
+right:25px;
+}
+
+.language select{
+padding:8px 15px;
+border-radius:8px;
+border:1px solid #ddd;
+cursor:pointer;
+}
+
+.right h2{
+margin-top:30px;
+color:#2e7d32;
+margin-bottom:25px;
+font-size:30px;
+}
+
+.input-box{
+margin-bottom:18px;
+}
+
+.input-box input{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+background:#2e7d32;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+.bottom{
+text-align:center;
+margin-top:20px;
+}
+
+.bottom a{
+color:#2e7d32;
+font-weight:bold;
+text-decoration:none;
+}
+
+@media(max-width:900px){
+
+.container{
+flex-direction:column;
+height:auto;
+width:95%;
+}
+
+.left{
+width:100%;
+padding:30px;
+}
+
+.right{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1 id="title">🌾 AgroAI</h1>
+
+<p id="welcome">
+</p>
+
+</div>
+
+<div class="right">
+
+<div class="language">
+<select id="lang" onchange="changeLanguage()">
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+</select>
+</div>
+
+<h2 id="register">Create Account</h2>
+
+<div class="input-box">
+<input type="text" id="name" placeholder="Full Name">
+</div>
+
+<div class="input-box">
+<input type="email" id="email" placeholder="Email">
+</div>
+
+<div class="input-box">
+<input type="text" id="phone" placeholder="Phone Number">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<div class="input-box">
+<input type="password" id="confirm" placeholder="Confirm Password">
+</div>
+
+<button id="btn">Register</button>
+
+<div class="bottom">
+<span id="already">Already have an account?</span>
+<a href="login.html" id="login"> Login</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function changeLanguage(){
+
+let lang=document.getElementById("lang").value;
+
+if(lang==="hi"){
+
+document.getElementById("register").innerHTML="खाता बनाएं";
+document.getElementById("btn").innerHTML="पंजीकरण करें";
+document.getElementById("already").innerHTML="क्या आपका पहले से खाता है?";
+document.getElementById("login").innerHTML=" लॉगिन";
+
+document.getElementById("name").placeholder="पूरा नाम";
+document.getElementById("email").placeholder="ईमेल";
+document.getElementById("phone").placeholder="मोबाइल नंबर";
+document.getElementById("password").placeholder="पासवर्ड";
+document.getElementById("confirm").placeholder="पासवर्ड की पुष्टि करें";
+
+
+}
+else{
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

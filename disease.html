@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Disease Detection | AgroAI</title>
+
+    <link rel="stylesheet" href="disease.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        🌾 AgroAI
+    </div>
+
+    <ul>
+
+        <li>
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </li>
+
+        <li class="active">
+            <i class="fa-solid fa-leaf"></i>
+            Disease Detection
+        </li>
+
+        <li>
+            <i class="fa-solid fa-seedling"></i>
+            Crop Recommendation
+        </li>
+
+        <li>
+            <i class="fa-solid fa-cloud-sun"></i>
+            Weather
+        </li>
+
+        <li>
+            <i class="fa-solid fa-chart-line"></i>
+            Market Prices
+        </li>
+
+        <li>
+            <i class="fa-solid fa-wallet"></i>
+            Expense Tracker
+        </li>
+
+        <li>
+            <i class="fa-solid fa-building-columns"></i>
+            Government Schemes
+        </li>
+
+        <li>
+            <i class="fa-solid fa-robot"></i>
+            AI Chatbot
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <!-- Top Bar -->
+
+    <div class="topbar">
+
+        <h2>🌱 Plant Disease Detection</h2>
+
+        <div class="profile">
+
+            <button>EN</button>
+            <button>हिन्दी</button>
+
+            <img src="https://i.pravatar.cc/45" alt="Profile">
+
+        </div>
+
+    </div>
+
+    <!-- Hero -->
+
+    <div class="hero">
+
+        <h1>Upload Plant Leaf</h1>
+
+        <p>
+            Detect diseases using Artificial Intelligence.
+            Upload a clear leaf image for better accuracy.
+        </p>
+
+    </div>
+
+    <!-- Upload Card -->
+
+    <div class="upload-card">
+
+        <h2>
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Upload Leaf
+        </h2>
+
+        <div class="upload-box">
+
+            <i class="fa-solid fa-image upload-icon"></i>
+
+            <p>Drag & Drop Image Here</p>
+
+            <p>OR</p>
+
+            <input type="file" id="file" accept="image/*">
+
+            <label for="file">
+                Choose Image
+            </label>
+
+        </div>
+
+        <button class="scan">
+            🤖 Scan Plant
+        </button>
+
+    </div>
+
+    <!-- AI Analysis -->
+
+    <div class="analysis">
+
+        <h2>🤖 AI Analysis Result</h2>
+
+        <div class="analysis-grid">
+
+            <div class="result">
+                <h3>Disease</h3>
+                <p id="diseaseName">Healthy Leaf</p>
+            </div>
+
+            <div class="result">
+                <h3>Confidence</h3>
+                <p id="confidence">98%</p>
+
+                <div class="progress">
+                    <div class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="result">
+                <h3>Severity</h3>
+                <p class="green">🟢 Low</p>
+            </div>
+
+            <div class="result">
+                <h3>Plant Health</h3>
+                <p>96%</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recommendation -->
+
+    <div class="recommend">
+
+        <h2>💊 Recommendation</h2>
+
+        <ul>
+
+            <li>✔ Spray Neem Oil every 7 days</li>
+
+            <li>✔ Avoid overwatering</li>
+
+            <li>✔ Remove infected leaves</li>
+
+            <li>✔ Keep proper sunlight</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<script src="disease.js"></script>
+
+</body>
+</html>
